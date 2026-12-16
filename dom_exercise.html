@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>exercise 1</h1>
+    <p>this is paragrapgh 1</p>
+    <p>this is para 2</p>
+    <p>this is para 3</p>
+    <button id="btn">clickk</button>
+</body>
+<script>
+    let btn = document.getElementById("btn");
+    btn.addEventListener("click", function(){
+        const paras = document.querySelectorAll("p");
+        paras.forEach(function(i){
+            i.style.backgroundColor = "red";
+
+        });
+    })
+</script>
+</html>

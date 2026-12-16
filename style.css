@@ -1,0 +1,50 @@
+/* body{
+    background-color: rgb(225, 225, 153);
+ 
+}
+/* h1{
+    background-color: rgb(41, 197, 232); color: red;
+}
+#p1{
+    color: rgb(225, 64, 64);
+}
+#p2{
+    background-color: black;
+    color: yellow;
+}
+#p3{
+    background-color: aqua;
+}
+#p4{
+    background-color: brown;
+    color: #fff;
+} */
+/* .even{
+    background-color: blue;
+    color: white;
+    font-size: 30px;
+}
+.odd{
+    background-color: brown;
+    color: beige;
+    font-size: 20;
+}
+div div p{
+    background-color: aqua;
+    color: black;
+}
+div > p{
+    background-color: black;
+    color: white;
+} */ 
+
+ div>p:nth-of-type(even){
+    color: #fff;
+    background-color: blue;
+ }
+ div>:nth-of-type(odd){
+    background-color: red;
+ }
+ .heading{
+    color: #fff;
+ }   

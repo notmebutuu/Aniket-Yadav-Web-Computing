@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Document</title>
+</head>
+<body>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis, fugit pariatur corporis officiis veritatis dolore corrupti laudantium distinctio consequatur natus totam. Sequi incidunt est ducimus cum mollitia nisi qui quisquam!</p>
+    <button id="btn">click</button>
+    <div id="div1" style="height: 200px; width: 200px; border: 2px solid black; background-color: aqua;">this is a div</div>
+
+
+
+    <script>
+        let div =  document.getElementById("div1")
+        div.addEventListener("mouseover",function(){
+            document.querySelector("div").innerHTML = "mouse is on div"
+            div.style.backgroundColor = "beige"
+
+        })
+
+         div.addEventListener("mouseout",function(){
+            document.querySelector("div").innerHTML = "mouse is outside of div"
+            div.style.backgroundColor = "blue"
+
+        })
+    </script>
+  
+</body>
+</html>

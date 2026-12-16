@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>paragraph 1</p>
+    <p>paragraph 2</p>
+    <p>paragraph 3</p>
+    <p>paragraph 4</p>
+    <button id="btn">click to delete paragrapgh</button>
+</body>
+<script>
+    let btn = document.getElementById("btn")
+    document.addEventListener("click",function(){
+        const paras = document.querySelectorAll("p");
+        let last_para = paras[paras.length-1]
+        last_para.remove()
+    })
+</script>
+</html>

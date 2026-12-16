@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root{
+            --primary-color:red;
+            --h1fontsize:100px;
+        }
+        body{
+            background-color: var(--primary-color);
+            font-size: var(--h1fontsize);
+        }
+        @media(max-width:600px){
+            :root{
+                h{
+                    font-size: 30px;
+                }
+                body{
+                    background-color: blue;
+                }
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+   <h1>heading 1</h1>
+
+</body>
+
+</html>

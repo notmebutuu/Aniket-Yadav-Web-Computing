@@ -1,0 +1,35 @@
+p1{
+    font-family: "Noto Sans JP";
+    border-style: dotted;
+}
+p2{
+    font-family: 'Times New Roman', Times, serif;
+    border-style: groove;
+    border-color: aqua;
+}
+p3{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border-top:  5px dotted aqua;
+    border-left: 5px solid black ;
+    border-bottom: 5px groove yellow;
+    border-right: 10px dashed orange;
+}
+
+.agrave-pro{
+  font-family: "Agrave Pro", cursive;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
+  
+}
+p4{
+    border-top: 2px solid black;
+}
+body{
+    /* background: linear-gradient(45deg,blue,cyan,aqua); */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-image: url(/sheru.jpg);
+    background-position: center;
+    background-size: cover;
+}
