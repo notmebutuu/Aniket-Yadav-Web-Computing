@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --text-main: #f8fafc;
+            --text-muted: rgba(248, 250, 252, 0.78);
+            --accent: #0dcaf0;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-sub-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --nav-bg: rgba(0, 0, 0, 0.15);
+            --nav-bg-scrolled: rgba(0, 0, 0, 0.55);
+            --nav-link: rgba(248, 250, 252, 0.9);
+            --footer-bg: rgba(0, 0, 0, 0.35);
+            --input-bg: rgba(255, 255, 255, 0.08);
+            --input-focus-bg: rgba(255, 255, 255, 0.12);
+            --input-placeholder: rgba(248, 250, 252, 0.6);
+        }
+
+        html {
+            background: #000;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: transparent;
+            color: var(--text-main);
+            transition: color 0.6s ease;
+        }
+
+        body.light-video-mode {
+            --text-main: #0f172a;
+            --text-muted: rgba(15, 23, 42, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.62);
+            --glass-sub-bg: rgba(255, 255, 255, 0.5);
+            --glass-border: rgba(15, 23, 42, 0.18);
+            --nav-bg: rgba(255, 255, 255, 0.38);
+            --nav-bg-scrolled: rgba(255, 255, 255, 0.78);
+            --nav-link: rgba(15, 23, 42, 0.9);
+            --footer-bg: rgba(255, 255, 255, 0.55);
+            --input-bg: rgba(255, 255, 255, 0.5);
+            --input-focus-bg: rgba(255, 255, 255, 0.78);
+            --input-placeholder: rgba(15, 23, 42, 0.55);
+        }
+
+        .text-info {
+            color: var(--accent) !important;
+            transition: color 0.6s ease;
+        }
+
+        .btn-outline-info {
+            color: var(--accent);
+            border-color: var(--accent);
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-outline-info:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+        }
+
+        body.light-video-mode .text-light {
+            color: var(--text-main) !important;
+        }
+
+        body.light-video-mode .btn-outline-light {
+            color: var(--text-main);
+            border-color: var(--glass-border);
+        }
+
+        body.light-video-mode .btn-outline-light:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        body.light-video-mode .badge {
+            background-color: rgba(15, 23, 42, 0.12) !important;
+            color: var(--text-main) !important;
+        }
+
+        body.light-video-mode .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .bg-video,
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bg-video {
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            background: rgba(0, 0, 0, 0.42);
+            z-index: -1;
+            transition: background 0.2s linear;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            transform-origin: left center;
+            transform: scaleX(0);
+            z-index: 1040;
+            pointer-events: none;
+            transition: background 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .glass-nav {
+            background: var(--nav-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        .glass-nav.scrolled {
+            background: var(--nav-bg-scrolled);
+            border-bottom-color: var(--glass-border);
+        }
+
+        .glass-nav .navbar-brand,
+        .glass-nav .nav-link {
+            color: var(--nav-link);
+            transition: color 0.3s ease;
+        }
+
+        .glass-nav .nav-link:hover,
+        .glass-nav .nav-link:focus,
+        .glass-nav .nav-link.active,
+        .glass-nav .navbar-brand:hover {
+            color: var(--accent);
+        }
+
+        .glass-nav .nav-link.active {
+            font-weight: 600;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            transition: background 0.6s ease, border-color 0.6s ease;
+        }
+
+        .glass-subcard {
+            background: var(--glass-sub-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.75rem;
+            transition: background 0.6s ease, border-color 0.6s ease;
+        }
+
+        .glass-input {
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+        }
+
+        .glass-input::placeholder {
+            color: var(--input-placeholder);
+        }
+
+        .glass-input:focus {
+            background: var(--input-focus-bg);
+            border-color: var(--accent);
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        section[id] {
+            scroll-margin-top: 80px;
+        }
+
+        .glass-footer {
+            background: var(--footer-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 1px solid var(--glass-border);
+            transition: background 0.6s ease, border-color 0.6s ease;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            color: var(--text-main);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            text-decoration: none;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .glass-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 0.7rem 1.6rem;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-btn:hover,
+        .glass-btn:focus {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-btn-accent {
+            border-color: var(--accent);
+        }
+
+        .hero-content {
+            will-change: transform, opacity;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .hero-content {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="videos/hhh.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent glass-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="#">Aniket Yadav</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavBar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="mainNavBar" class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero d-flex min-vh-100 align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-auto mw-100">
+                    <div class="glass-card d-inline-block mw-100 p-4 p-md-5 hero-content" id="heroContent">
+                        <p class="text-info text-uppercase fw-semibold mb-2">Hello I am</p>
+                        <h1 class="display-2 fw-bold my-3">Aniket Yadav</h1>
+                        <h5 class="text-light opacity-75 mb-3">Aspiring to be something</h5>
+                        <p class="lead opacity-75 mb-4">Hello, I am a student at Saraswati College of Engineering.</p>
+                        <a href="#projects" class="btn glass-btn glass-btn-accent btn-lg me-2 mb-2">View My Projects</a>
+                        <a href="#contact" class="btn glass-btn btn-lg mb-2">My CV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="pb-5">
+        <section id="about" class="py-4">
+            <div class="container">
+                <div class="glass-card p-4 p-md-5 reveal">
+                    <p class="text-info text-uppercase small fw-semibold mb-1">Introduction</p>
+                    <h2 class="fw-bold mb-3">About Me</h2>
+                    <p class="opacity-75 mb-4">
+                        I am Aniket Yadav, an engineering student at Saraswati College of Engineering with a strong
+                        interest in web development, problem solving, and building clean, responsive user interfaces.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill text-bg-light bg-opacity-25 text-white px-3 py-2">HTML5</span>
+                        <span class="badge rounded-pill text-bg-light bg-opacity-25 text-white px-3 py-2">CSS3</span>
+                        <span class="badge rounded-pill text-bg-light bg-opacity-25 text-white px-3 py-2">Bootstrap
+                            5</span>
+                        <span
+                            class="badge rounded-pill text-bg-light bg-opacity-25 text-white px-3 py-2">JavaScript</span>
+                        <span class="badge rounded-pill text-bg-light bg-opacity-25 text-white px-3 py-2">Python</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-4">
+            <div class="container">
+                <div class="glass-card p-4 p-md-5 reveal">
+                    <p class="text-info text-uppercase small fw-semibold mb-1">Work</p>
+                    <h2 class="fw-bold mb-4">Projects</h2>
+                    <div class="row g-4">
+                        <div class="col-12 col-md-4">
+                            <div class="glass-subcard p-4 h-100 d-flex flex-column reveal reveal-delay-1">
+                                <h5 class="fw-semibold mb-2">Personal Portfolio</h5>
+                                <p class="opacity-75 small flex-grow-1">
+                                    Responsive portfolio site built with HTML, Bootstrap 5, and a full-screen background
+                                    video with glassmorphism UI.
+                                </p>
+                                <a href="#" class="btn btn-sm btn-outline-info align-self-start">View Project</a>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-subcard p-4 h-100 d-flex flex-column reveal reveal-delay-2">
+                                <h5 class="fw-semibold mb-2">Student Task Tracker</h5>
+                                <p class="opacity-75 small flex-grow-1">
+                                    Web app to organize coursework, deadlines, and daily study goals with a clean
+                                    interface.
+                                </p>
+                                <a href="#" class="btn btn-sm btn-outline-info align-self-start">View Project</a>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="glass-subcard p-4 h-100 d-flex flex-column reveal reveal-delay-3">
+                                <h5 class="fw-semibold mb-2">Weather Dashboard</h5>
+                                <p class="opacity-75 small flex-grow-1">
+                                    Real-time forecast dashboard displaying temperature, humidity, and city search
+                                    results.
+                                </p>
+                                <a href="#" class="btn btn-sm btn-outline-info align-self-start">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-4">
+            <div class="container">
+                <div class="glass-card p-4 p-md-5 reveal">
+                    <p class="text-info text-uppercase small fw-semibold mb-1">Academic Background</p>
+                    <h2 class="fw-bold mb-4">Education</h2>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <div class="glass-subcard p-4 h-100">
+                                <span class="text-info small fw-semibold">Present</span>
+                                <h5 class="fw-semibold mt-1 mb-1">Bachelor of Engineering</h5>
+                                <p class="mb-1">Saraswati College of Engineering</p>
+                                <p class="opacity-75 small mb-0">Focused on software development, data structures, and
+                                    web technologies.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="glass-subcard p-4 h-100">
+                                <span class="text-info small fw-semibold">Completed</span>
+                                <h5 class="fw-semibold mt-1 mb-1">Higher Secondary (HSC)</h5>
+                                <p class="mb-1">Science &amp; Mathematics</p>
+                                <p class="opacity-75 small mb-0">Built a strong foundation in mathematics, physics, and
+                                    computer science.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-4">
+            <div class="container">
+                <div class="glass-card p-4 p-md-5 reveal">
+                    <p class="text-info text-uppercase small fw-semibold mb-1">Get In Touch</p>
+                    <h2 class="fw-bold mb-4">Contact</h2>
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-5">
+                            <p class="opacity-75 mb-4">
+                                Feel free to reach out for collaborations, internships, or project inquiries.
+                            </p>
+                            <p class="mb-2"><i class="bi bi-envelope text-info me-2"></i><a
+                                    href="mailto:contact@example.com"
+                                    class="text-reset text-decoration-none">contact@example.com</a></p>
+                            <p class="mb-2"><i class="bi bi-geo-alt text-info me-2"></i>Chembur, Mumbai</p>
+                            <p class="mb-0"><i class="bi bi-mortarboard text-info me-2"></i>Saraswati College of
+                                Engineering</p>
+                        </div>
+                        <div class="col-12 col-lg-7 hero-content" id="heroContent">
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <input type="text" class="form-control glass-input" placeholder="Your Name"
+                                            required>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <input type="email" class="form-control glass-input" placeholder="Your Email"
+                                            required>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control glass-input" rows="3" placeholder="Your Message"
+                                            required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary px-4">Send Message</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer py-4 mt-4">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+            <p class="mb-0 small opacity-75">&copy; 2026 Aniket Yadav. All rights reserved.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="social-link" href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub"><i class="bi bi-github"></i></a>
+                <a class="social-link" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a class="social-link" href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a class="social-link" href="https://x.com/" target="_blank" rel="noopener noreferrer"
+                    aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+                <a class="social-link" href="https://youtube.com/" target="_blank" rel="noopener noreferrer"
+                    aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                <a class="social-link" href="mailto:contact@example.com" aria-label="Email"><i
+                        class="bi bi-envelope-fill"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const progressBar = document.getElementById('scrollProgress');
+            const navbar = document.querySelector('.glass-nav');
+            const overlay = document.querySelector('.bg-overlay');
+            const heroContent = document.getElementById('heroContent');
+            const navLinks = document.querySelectorAll('.glass-nav .nav-link[href^="#"]');
+            const sections = document.querySelectorAll('main section[id]');
+            const reveals = document.querySelectorAll('.reveal');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            reveals.forEach((el) => revealObserver.observe(el));
+
+            function updateOnScroll() {
+                const scrollY = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+                if (progressBar) {
+                    progressBar.style.transform = `scaleX(${progress})`;
+                }
+
+                if (navbar) {
+                    navbar.classList.toggle('scrolled', scrollY > 40);
+                }
+
+                if (overlay) {
+                    const heroRatio = Math.min(scrollY / Math.max(window.innerHeight * 0.8, 1), 1);
+                    const isLight = document.body.classList.contains('light-video-mode');
+                    const baseAlpha = isLight ? 0.12 : 0.42;
+                    const alpha = baseAlpha + heroRatio * 0.28;
+                    overlay.style.background = `rgba(0, 0, 0, ${alpha.toFixed(3)})`;
+                }
+
+                if (heroContent && !prefersReducedMotion) {
+                    const fadeRatio = Math.min(scrollY / Math.max(window.innerHeight * 0.65, 1), 1);
+                    heroContent.style.opacity = String(1 - fadeRatio);
+                    heroContent.style.transform = `translateY(${(-fadeRatio * 40).toFixed(1)}px)`;
+                }
+
+                let currentId = '';
+                const triggerY = scrollY + 140;
+                sections.forEach((sec) => {
+                    if (triggerY >= sec.offsetTop) {
+                        currentId = sec.id;
+                    }
+                });
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }
+
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        updateOnScroll();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            updateOnScroll();
+
+            const video = document.querySelector('.bg-video');
+            if (video) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 16;
+                canvas.height = 16;
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                let isLightMode = false;
+
+                function rgbToHue(r, g, b) {
+                    r /= 255; g /= 255; b /= 255;
+                    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                    const d = max - min;
+                    if (d === 0) return null;
+                    let h = 0;
+                    if (max === r) h = ((g - b) / d) % 6;
+                    else if (max === g) h = (b - r) / d + 2;
+                    else h = (r - g) / d + 4;
+                    h = Math.round(h * 60);
+                    return h < 0 ? h + 360 : h;
+                }
+
+                function sampleVideoFrame() {
+                    if (ctx && video.readyState >= 2 && !video.paused) {
+                        try {
+                            ctx.drawImage(video, 0, 0, 16, 16);
+                            const data = ctx.getImageData(0, 0, 16, 16).data;
+                            let lumSum = 0;
+                            let rSum = 0, gSum = 0, bSum = 0, satCount = 0;
+                            const pixelCount = data.length / 4;
+
+                            for (let i = 0; i < data.length; i += 4) {
+                                const r = data[i], g = data[i + 1], b = data[i + 2];
+                                lumSum += 0.299 * r + 0.587 * g + 0.114 * b;
+                                const spread = Math.max(r, g, b) - Math.min(r, g, b);
+                                if (spread > 25) {
+                                    rSum += r;
+                                    gSum += g;
+                                    bSum += b;
+                                    satCount++;
+                                }
+                            }
+
+                            const avgLum = lumSum / pixelCount;
+                            if (!isLightMode && avgLum > 160) {
+                                isLightMode = true;
+                                document.body.classList.add('light-video-mode');
+                                updateOnScroll();
+                            } else if (isLightMode && avgLum < 135) {
+                                isLightMode = false;
+                                document.body.classList.remove('light-video-mode');
+                                updateOnScroll();
+                            }
+
+                            if (satCount > 0) {
+                                const hue = rgbToHue(rSum / satCount, gSum / satCount, bSum / satCount);
+                                if (hue !== null) {
+                                    const lightness = isLightMode ? 38 : 62;
+                                    document.documentElement.style.setProperty('--accent', `hsl(${hue}, 88%, ${lightness}%)`);
+                                }
+                            }
+                        } catch (e) {
+                            // Ignore cross-origin/file:// canvas read restrictions
+                        }
+                    }
+                }
+
+                setInterval(sampleVideoFrame, 350);
+                video.addEventListener('loadeddata', sampleVideoFrame);
+            }
+        })();
+    </script>
+</body>
+
+</html>
