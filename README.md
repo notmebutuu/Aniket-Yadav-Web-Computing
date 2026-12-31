@@ -3,7 +3,7 @@
 
 The repository contains 294 files, mostly web-development learning exercises, sample pages, assets, SQL scripts, and a copied Hover.css library.
 
-1-5day/
+1-5day
 
 Early HTML and CSS practice.
 Covers headings, paragraphs, links, lists, tables, images, buttons, iframe, forms, input types, semantic tags, CSS selectors, colors, fonts, gradients, borders, and nth-child selectors.
@@ -15,7 +15,8 @@ index5.html demonstrates external CSS, Google Fonts, paragraphs, and basic styli
 style4.css demonstrates ID, class, grouping, child, nth-of-type, and odd/even selectors.
 style5.css demonstrates margins, padding, borders, fonts, and background styling.
 Also includes a photo page, iframe snippet, local images, and SVG.
-6-10day/
+
+6-10day
 
 Intermediate CSS, Bootstrap, animation, JavaScript, and hover-effect practice.
 css_files/
@@ -48,7 +49,8 @@ Contains 115 LESS files and 115 SCSS files.
 Includes 2D transitions, background transitions, border transitions, curls, icon effects, shadow/glow effects, and speech bubbles.
 Includes compiled CSS, minified CSS, source maps, demo HTML, images, Grunt build configuration, package metadata, documentation, history, contribution guide, and license files.
 This library accounts for most of the repository’s files.
-11-15/
+
+11-15
 
 Contains one JavaScript practice page named javasscript/index.html.
 Includes heading, paragraphs, list, and button.
